@@ -1,7 +1,7 @@
 # build-image: drawio
 # build-tag-suffix: -alpine-custom
 
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS alpine-base
+FROM alpine:3.25.0@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1 AS alpine-base
 
 # build-version-source
 FROM jgraph/drawio:32.8.0@sha256:c1f97fa58e3340b4ef6be808b64cbd112aa1e433fcf8e6c66f32606fbb4efcc0 AS upstream
