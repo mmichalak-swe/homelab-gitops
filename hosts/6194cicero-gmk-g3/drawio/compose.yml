@@ -22,7 +22,7 @@ services:
       retries: 3
       start_period: 5s
     hostname: drawio
-    image: ghcr.io/mmichalak-swe/homelab-gitops/drawio:32.8.0-alpine-custom@sha256:94a35547417a76bfd31e53f83687b30d2d64acf080c9d1c1ccd377d28b7f8c2d
+    image: ghcr.io/mmichalak-swe/homelab-gitops/drawio:32.8.0-alpine-custom@sha256:5ed01bf1aed70d1c131df8a6bf134b3daeb1b3f35235f0892e6595a18804ab9f
     networks:
       caddy-net:
         ipv4_address: 172.19.0.22
