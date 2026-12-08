@@ -18,7 +18,7 @@ services:
     expose:
       - 8080
     hostname: homer
-    image: b4bz/homer:v26.11.4@sha256:92032ac8bcb812283bfe93750d0fe6ce52a6010699a0de46fdcbf2164e56a970
+    image: b4bz/homer:v26.12.1@sha256:4cdfb406693a57bcd5d21b7bd68f0d97e6b0b4b75720346228466aacb0c6181d
     networks:
       caddy-net:
         ipv4_address: 172.18.0.23
