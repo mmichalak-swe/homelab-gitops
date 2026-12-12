@@ -23,7 +23,7 @@ services:
       retries: 3
       start_period: 10s
     hostname: caddy
-    image: ghcr.io/mmichalak-swe/homelab-gitops/caddy:2.11.9-alpine-custom-porkbun@sha256:4b04f0f14575ea36822e7592cece4c3296294af9674c4e640f1ded2748f3719e
+    image: ghcr.io/mmichalak-swe/homelab-gitops/caddy:2.11.9-alpine-custom-porkbun@sha256:5eb326d096105d065f888ef3ada62baaa5ed69b7cd3e806f4fd8b90c763490ac
     networks:
       caddy-net:
         ipv4_address: 172.18.0.5
