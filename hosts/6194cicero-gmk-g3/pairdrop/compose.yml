@@ -32,7 +32,7 @@ services:
       retries: 3
       start_period: 10s
     hostname: pairdrop
-    image: linuxserver/pairdrop:1.11.3@sha256:602f129d47ce5e823d29eff77357e2154889a1a8230c936cb3ef90f25d9887aa
+    image: linuxserver/pairdrop:1.11.3@sha256:3d885e7988e5b8ea2b0b13593e5ccce3a3d904f9d94bc65b049eb706936d84bf
     networks:
       caddy-net:
         ipv4_address: 172.19.0.21
