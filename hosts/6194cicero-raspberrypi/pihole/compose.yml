@@ -75,7 +75,7 @@ services:
       retries: 3
       start_period: 30s
     hostname: unbound
-    image: klutchell/unbound:v1.26.3@sha256:708f2bb58bf9e3939f01b2a56007fbf07a306b966188a651b783d9816135d1cc
+    image: klutchell/unbound:v1.26.3@sha256:327a63933b64ec218b1e5908904ea84ba49995a04fff3b867f7c17e6bc754856
     networks:
       caddy-net:
         ipv4_address: 172.18.0.3
