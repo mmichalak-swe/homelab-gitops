@@ -101,7 +101,7 @@ services:
       retries: 3
       start_period: 10s
     hostname: beszel-socket-proxy
-    image: linuxserver/socket-proxy:3.4.9@sha256:0d164a964d46a6981b97fd82809175f7348720f43db7b54856aebbfbfb3c35f2
+    image: linuxserver/socket-proxy:3.4.10@sha256:3089d0e7650e5dc15c1188c4a76424c6b940a99d3023cc1454c975d329e7cccd
     networks:
       socket-proxy-net:
     read_only: true
