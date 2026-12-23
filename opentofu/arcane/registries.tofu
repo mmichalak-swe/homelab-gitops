@@ -19,12 +19,14 @@ data "infisical_secrets" "dockerhub_registry_tokens" {
 resource "arcane_container_registry" "dockerhub" {
   for_each = var.dockerhub_registries
 
-  url              = each.value.url
-  username         = each.value.username
-  description      = each.value.name
-  enabled          = true
-  insecure         = false
-  repository_names = each.value.repository_names
+  url         = each.value.url
+  username    = each.value.username
+  description = each.value.name
+  enabled     = true
+  insecure    = false
+
+  # The Arcane provider reads an empty list back as null on refresh.
+  repository_names = length(each.value.repository_names) > 0 ? each.value.repository_names : null
 
   token_wo         = data.infisical_secrets.dockerhub_registry_tokens[0].secrets[each.key].value
   token_wo_version = each.value.credential_version

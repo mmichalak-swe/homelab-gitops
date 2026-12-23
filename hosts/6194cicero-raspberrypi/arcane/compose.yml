@@ -29,10 +29,10 @@ services:
         limits:
           memory: 1G
     environment:
-      - APP_URL=${APP_URL}
-      - ENCRYPTION_KEY=${ENCRYPTION_KEY}
-      - DOCKER_HOST=${DOCKER_HOST}
-      - PROJECTS_DIRECTORY=${PROJECTS_DIRECTORY}
+      - ARCANE_APP_URL=${APP_URL:?Set the manager HTTPS origin from Infisical}
+      - ARCANE_ENCRYPTION_KEY=${ENCRYPTION_KEY:?Set the existing manager encryption key from Infisical}
+      - DOCKER_HOST=tcp://arcane-socket-proxy:2375
+      - ARCANE_PROJECTS_DIRECTORY=${PROJECTS_DIRECTORY}
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
@@ -66,6 +66,7 @@ services:
         limits:
           memory: 64M
     environment:
+      - ALLOW_ARCHIVE=1
       - ALLOW_LOGS=1
       - AUTH=1
       - BUILD=0

@@ -1,5 +1,5 @@
 variable "gmk_environment_enabled" {
-  description = "Register GMK in Arcane and generate its pairing token. Bootstrap the agent manually after applying."
+  description = "Register GMK in Arcane and generate an enrollment token on creation. Bootstrap the agent manually; keep enabled for an existing registration."
   type        = bool
   default     = false
   nullable    = false

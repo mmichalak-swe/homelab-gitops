@@ -28,28 +28,26 @@ services:
         limits:
           memory: 512M
     environment:
-      - AGENT_MODE=true
-      - AGENT_TOKEN=${AGENT_TOKEN:?Set AGENT_TOKEN from Infisical}
-      - MANAGER_API_URL=${MANAGER_API_URL:?Set the reachable Arcane manager URL}
-      - ENCRYPTION_KEY=${ENCRYPTION_KEY:?Set a persistent encryption key from Infisical}
+      - ARCANE_AGENT=true
+      - ARCANE_AGENT_TRANSPORT=auto
+      - ARCANE_AGENT_TOKEN=${AGENT_TOKEN:?Set AGENT_TOKEN from Infisical}
+      - ARCANE_ENCRYPTION_KEY=${ENCRYPTION_KEY:?Set a persistent encryption key from Infisical}
       - DOCKER_HOST=tcp://arcane-agent-socket-proxy:2375
-      - PROJECTS_DIRECTORY=${PROJECTS_DIRECTORY}
-      - PORT=3553
+      - ARCANE_PROJECTS_DIRECTORY=${PROJECTS_DIRECTORY}
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
+    # This checks the local Unix socket. Verify the tunnel separately in the manager.
     healthcheck:
-      test: ["CMD", "/app/arcane-agent", "health", "--timeout", "2s"]
-      interval: 30s
-      timeout: 5s
+      test: ["CMD", "./arcane-agent", "health", "--timeout", "2s"]
+      interval: 10s
+      timeout: 3s
       retries: 5
-      start_period: 30s
+      start_period: 15s
     image: ghcr.io/getarcaneapp/agent:v3.4.2@sha256:6696f9f00b7ba1a5743bcfb1f1b01b080980b3f60abe6621c2e4194c9ea30536
     networks:
       arcane-agent-net:
       proxy-net:
-    ports:
-      - "${AGENT_BIND_IP:?Set AGENT_BIND_IP to the GMK LAN address}:3553:3553"
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -65,6 +63,7 @@ services:
         limits:
           memory: 64M
     environment:
+      - ALLOW_ARCHIVE=1
       - ALLOW_LOGS=1
       - AUTH=1
       - BUILD=0

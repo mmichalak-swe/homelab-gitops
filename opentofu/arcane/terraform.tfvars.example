@@ -4,13 +4,12 @@ infisical_env_slug   = "prod"
 
 # Provider secrets are read from /opentofu/arcane in Infisical:
 # arcane_endpoint = https://<arcane-hostname>/api
-# arcane_api_key  = an API key created in the manually bootstrapped Arcane UI
-# gmk_agent_api_url = http://<gmk-lan-ip>:3553 (required when enabling GMK below)
+# arcane_api_key  = an Arcane API key with global admin access
 
-# First enable registration and apply, then store gmk_agent_pairing_token in
-# Infisical and start GMK's agent manually. Enable settings only once it is online.
-gmk_environment_enabled = false
-gmk_settings_enabled    = false
+# The GMK inventory references the registered agent. Keep both flags enabled
+# for the existing installation. Settings require the agent to be online.
+gmk_environment_enabled = true
+gmk_settings_enabled    = true
 
 # For self-hosted Infisical only:
 # infisical_host = "https://infisical.example.com"
@@ -30,6 +29,7 @@ gmk_settings_enabled    = false
 
 # Private SSH repository: use an SSH repository_url and store git_ssh_key
 # in the same Infisical folder, then set repository_auth_type = "ssh".
+# Increment repository_credential_version when rotating either Git credential.
 
 repository_branch = "main"
 
@@ -61,7 +61,7 @@ dockerhub_registries = {
 # Application definitions live in:
 # stacks.6194cicero-raspberrypi.tofu
 # stacks.6194cicero-gmk-g3.tofu
-# All migrated applications, including both Caddy and Pi-hole stacks, are here.
+# Keep the manually bootstrapped manager and agent out of these inventories.
 # Optional compatibility input for additional stacks or full-entry overrides:
 gitops_stacks = {}
 

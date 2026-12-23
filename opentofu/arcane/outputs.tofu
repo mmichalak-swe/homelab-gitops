@@ -8,9 +8,9 @@ output "gmk_environment_id" {
   value       = try(arcane_environment.gmk[0].id, null)
 }
 
-output "gmk_agent_pairing_token" {
-  description = "Initial generated pairing token. Store it as AGENT_TOKEN in GMK's Infisical bootstrap folder; this output is not a token-rotation mechanism."
-  value       = try(arcane_environment.gmk[0].api_key, null)
+output "gmk_agent_enrollment_token" {
+  description = "Single-use token for a new GMK registration. Store as AGENT_TOKEN in GMK's Infisical bootstrap folder. This output may be null for an existing agent."
+  value       = try(arcane_environment.gmk[0].enrollment_token, null)
   sensitive   = true
 }
 

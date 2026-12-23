@@ -11,8 +11,7 @@ resource "arcane_gitops_sync" "stacks" {
   compose_path   = coalesce(each.value.compose_path, "hosts/${each.key}/compose.yml")
 
   auto_sync = each.value.auto_sync
-  # Arcane's scheduler uses minutes; the v1.5.0 provider passes this unchanged
-  # despite describing it as seconds in its generated documentation.
+  # Arcane and the provider express the sync interval in minutes.
   sync_interval         = each.value.sync_interval_minutes
   sync_directory        = each.value.sync_directory
   start_project         = each.value.start_project
