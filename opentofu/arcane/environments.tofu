@@ -1,21 +1,13 @@
-# Register the remote Docker host before manually bootstrapping its agent.
+# GMK's application syncs reference this registration ID. The agent itself
+# runs under Docker Compose on GMK.
 resource "arcane_environment" "gmk" {
   count = var.gmk_environment_enabled ? 1 : 0
 
-  name               = "6194cicero-gmk-g3"
-  api_url            = trimsuffix(try(local.arcane_config["gmk_agent_api_url"], ""), "/")
-  enabled            = true
-  is_edge            = false
-  use_api_key        = true
-  regenerate_api_key = false
+  name    = "6194cicero-gmk-g3"
+  enabled = true
 
   lifecycle {
     prevent_destroy = true
-
-    precondition {
-      condition     = can(regex("^https?://[^/?#@]+/?$", try(local.arcane_config["gmk_agent_api_url"], "")))
-      error_message = "Set gmk_agent_api_url in the Arcane Infisical config folder to the manager-reachable agent origin, for example http://<gmk-lan-ip>:3553 (without /api)."
-    }
   }
 }
 
