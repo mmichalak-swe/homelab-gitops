@@ -36,7 +36,7 @@ services:
     expose:
       - 8123
     hostname: home-assistant
-    image: linuxserver/homeassistant:2026.12.3@sha256:54e0aae0d1637002979601f0dfc13836839e8c29f7e9e8812a1b933161479edd
+    image: linuxserver/homeassistant:2026.12.3@sha256:3341339e63bbdaa4c9e8ca7534c92e7f590a812d225f3194fe8b37b74f247819
     networks:
       caddy-net:
         ipv4_address: 172.19.0.30
