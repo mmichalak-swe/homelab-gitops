@@ -4,7 +4,7 @@
 FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS alpine-base
 
 # build-version-source
-FROM jgraph/drawio:33.0.9@sha256:81fd604e330b2c96fd057a7225361e2032b95a9bdafaeb19c84906fccd9a112d AS upstream
+FROM jgraph/drawio:33.0.9@sha256:cd0eb69925067802fb74735e7730a6d5044f5d6c0405901061981c8617d51626 AS upstream
 
 FROM alpine-base AS source
 
